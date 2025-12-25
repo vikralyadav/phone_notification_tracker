@@ -75,6 +75,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
               itemBuilder: (_, i) {
                 return reusableCardWidget(
                   title: "Expenses",
+                  icon: Icon(Icons.icecream_outlined),
+                  onTap: (){
+                    debugPrint("this is tapped ${i}");
+                  },
                 );
               },
               shrinkWrap: true,
@@ -100,9 +104,11 @@ class reusableCardWidget extends StatefulWidget{
 
 
   String title;
+  Icon? icon;
+  final  VoidCallback? onTap;
 
 
-    reusableCardWidget({super.key, required this.title});
+    reusableCardWidget({super.key, required this.title, this.icon, this.onTap});
   @override
   State<reusableCardWidget> createState() => _reusableCardWidgetState();
 }
@@ -111,20 +117,28 @@ class _reusableCardWidgetState extends State<reusableCardWidget> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(32.0),
-      child: Container(
-        height: 200,
-        width: 10,
-        decoration: BoxDecoration(
-          color: Colors.pinkAccent.withOpacity(0.2)
-        ),
-        child: Column(
-          children: [
-            Icon(Icons.abc),
-            Text("${widget.title}")
-          ],
-        ),
+      padding:  EdgeInsets.all(32.0),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: Container(
+          height: 200,
+          width: 20,
+          decoration: BoxDecoration(
+            color: Colors.pinkAccent.withOpacity(0.2)
+          ),
+          child: Padding(
+            padding:  EdgeInsets.all(32),
+            child: Column(
+              children: [
+                Container(
+                  child: widget.icon,
+                ),
+                Text("${widget.title}")
+              ],
+            ),
+          ),
 
+        ),
       ),
     );
   }
